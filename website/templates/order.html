@@ -1,0 +1,86 @@
+{% extends 'base.html'%}
+
+{% block title %} Orders {% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="row">
+        {% if orders %}
+        <h1 class="text-center mb-5" 
+            style="color:#000000; font-family:'Poppins', cursive; font-weight:600;">
+            ✨ Your Orders ✨
+        </h1>
+
+        {% for item in orders %}
+        <div class="col-sm-12 mb-4">
+            <div class="card border-0 shadow-sm" 
+                 style="background: #fff0f5; border-radius:20px;">
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Product Picture -->
+                        <div class="col-sm-3 text-center align-self-center">
+                            <img src="{{ item.product.product_picture }}" alt="Product"
+                                 class="img-fluid rounded"
+                                 style="max-height: 150px; border:3px solid #ffb6c1; border-radius:15px;">
+                        </div>
+
+                        <!-- Product Details -->
+                        <div class="col-sm-9">
+                            <h4 class="text-capitalize" 
+                                style="color:#ff66b2; font-family:'Poppins', sans-serif;">
+                                {{ item.product.product_name }}
+                            </h4>
+                            <p class="mb-1 text-muted small">Quantity: {{ item.quantity }}</p>
+                            <p class="mb-1 text-muted small">Price: Ksh {{ item.price }}</p>
+
+                            <!-- Order Status -->
+                            <p class="mt-2" style="font-weight:600; color:#444;">
+                                Status: <span style="color:#ff8fab;">{{ item.status }}</span>
+                            </p>
+                            <div class="progress" style="height: 10px; border-radius: 10px;">
+                                {% if item.status == 'Pending' %}
+                                <div class="progress-bar" style="width:20%; background:#f1778d;"></div>
+                                {% elif item.status == 'Accepted' %}
+                                <div class="progress-bar" style="width:40%; background:#53e9e1;"></div>
+                                {% elif item.status == 'Out for delivery' %}
+                                <div class="progress-bar" style="width:70%; background:#e2ad49;"></div>
+                                {% elif item.status == 'Delivered' %}
+                                <div class="progress-bar" style="width:100%; background:#09da8d;"></div>
+                                {% elif item.status == 'Canceled' %}
+                                <div class="progress-bar" style="width:100%; background:#f12513;"></div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        {% else %}
+        <div class="text-center my-5">
+            <img src="{{ url_for('static', filename='images/empty_orders.png') }}" 
+                 alt="No Orders"
+                 style="width:160px; margin-bottom:20px; opacity:0.9;">
+            <h3 style="color:#ff8fab; font-family:'Poppins', cursive;">
+                No Orders Found 💔
+            </h3>
+            <p style="color:#777;">Looks like you haven’t placed any orders yet.</p>
+            <a href="/" 
+               style="background:linear-gradient(135deg,#a8edea,#ffdde1);
+                      border:none;
+                      border-radius:30px;
+                      padding:10px 25px;
+                      color:#444;
+                      font-weight:600;
+                      text-decoration:none;
+                      box-shadow:0 4px 12px rgba(255,182,193,0.4);
+                      transition:all 0.3s ease;">
+                Back to Home 🏠
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

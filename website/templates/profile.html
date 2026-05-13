@@ -1,0 +1,46 @@
+{% extends 'base.html'%}
+
+{% block title %} Profile {% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="row">
+        <!-- Welcome Title -->
+        <div class="col-12 mb-4 text-center">
+            <h3 class="text-dark ">
+                Welcome <span class="text-capitalize">{{ customer.username }}</span> ✨
+            </h3>
+        </div>
+
+        <!-- Sidebar Menu -->
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm rounded-4 bg-pinkish p-3" style="background: #ffe4e6;">
+                <h5 class="mb-3 text-center">Menu</h5>
+                <div class="d-grid gap-2">
+                    <a href="#" class="btn btn-outline-primary rounded-pill">Profile</a>
+                    <a href="/change-password/{{ customer.id }}" class="btn btn-outline-danger rounded-pill">
+                        Change Password
+                    </a>
+                    <a href="/admin-page" class="btn btn-outline-success rounded-pill">Admin Page</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-8">
+            <div class="card rounded-4 shadow-sm p-4">
+                <div class="card-body text-center">
+                    <!-- <img src="{{ customer.profile_picture or url_for('static', filename='images/default-profile.png') }}" 
+                         alt="Profile Picture" 
+                         class="rounded-circle mb-3" 
+                         width="120" height="120"> -->
+                    <h4 class="card-title text-capitalize">{{ customer.username }}</h4>
+                    <p class="text-muted mb-2">Email: {{ customer.email }}</p>
+                    <p class="text-muted">Member since: {{ customer.date_joined.strftime('%B %Y') }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

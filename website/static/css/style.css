@@ -1,0 +1,46 @@
+.d-flex .btn{
+    background: #113d1c;
+    border: 2px solid #0d6d24;
+    border-radius: 8px;
+    color: #fff;
+}
+.d-flex .btn:hover{
+    background: rgb(41, 177, 109);
+    border: 2px solid rgb(38, 212, 117);
+}
+
+#right1 :hover{
+    color: #10832a;
+    transition: 300ms;
+}
+
+.row .right2 {
+    margin-left: -10px;
+    height: 180px;
+    width: 180px;
+    border-radius: 10px;
+}
+
+.container .row .col .row .col a {
+    background-color: #052c0e;
+    padding: 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: white;
+
+}
+
+.container .row .col .row .col a :hover {
+    background-color: rgb(26, 85, 47);
+}
+#column :hover{
+    transform: scale(0.9);
+    transition: 450ms;
+    border-radius: 10px;
+}
+
+#items :hover {
+    color: #2daa4a;
+    transition: 200ms;
+}
+

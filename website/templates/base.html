@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MintyPearl | {% block title %}{% endblock %}</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- FontAwesome 6 CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+  <!-- Your CSS -->
+    
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/all.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  
+</head>
+<body style="background-color: #ff9c88;">
+
+  <!-- navbar section -->
+  <nav class="navbar navbar-expand-lg" style="background-color: #C2FCD9;">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#" style="color: #0b9b5f; font-size: 30px; margin-right: -2px;">
+        <i class="fa-solid fa-leaf"></i>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/" style="font-family: cursive; font-size: 19px;">MintyPearl</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-grey" href="/about" style="font-size: 17px;">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-grey" href="/contact" style="font-size: 17px;">Contact us</a>
+          </li>
+        </ul>
+
+        <form class="d-flex" role="search" action="/search" style="margin-right: 170px;" method="POST">
+          <input class="form-control me-2" name="search" type="search" placeholder="Search" aria-label="Search">
+          <button class="btn" type="submit">Search</button>
+        </form>
+      </div>
+
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item mx-2" id="items">
+          {% if cart | length < 1 %}
+          <a class="nav-link text-grey" href="/cart"><span class="badge bg-success"></span> Cart
+            <i class="fa-solid fa-cart-shopping"></i>
+          </a>
+          {% else %}
+          <a class="nav-link text-grey" href="/cart"><span class="badge bg-success"></span> Cart
+            <span class="badge bg-danger">{{ cart|length }}</span>
+          </a>      
+          {% endif %}
+        </li>
+
+        <li class="nav-item dropdown mx-2">
+          <a class="nav-link dropdown-toggle text-grey" href="#" role="button" id="profileDropdown" data-bs-toggle="dropdown" aria-hidden="false">
+            Account
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="profileDropdown">
+            {% if current_user.is_authenticated %}
+              <li><a class="dropdown-item" href="/profile/{{current_user.id}}"><i class="fa-solid fa-user"></i> Profile</a></li>
+              <li><a class="dropdown-item" href="/orders"><i class="fa-solid fa-truck-fast"></i> Orders</a></li>
+              <li><a class="dropdown-item" href="/logout"><i class="fa-solid fa-right-from-bracket"></i> Log Out</a></li>
+            {% else %}
+              <li><a class="dropdown-item" href="/login"><i class="fa-solid fa-right-to-bracket"></i> Login</a></li>
+            {% endif %}
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- flash message -->
+  {% for message in get_flashed_messages() %}
+    <div class="alert alert-success alert-dismissible fade show" role="alert" style="margin-top: 5px;">
+      <strong>{{ message }}</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+
+  {% block body %}
+  {% endblock %}
+
+  <footer class="container-fluid text-center p-2 mt-5" style="background-color: #ff5959ef; color: white;">
+    <a href="https://github.com/Frost-Codes" style="color: white;">MintyPearl</a> | <span>
+      <i class="fa-sharp fa-regular fa-copyright"></i></span> 2025 All rights reserved
+  </footer>
+
+  <!-- jQuery must load first -->
+  <script src="{{ url_for('static', filename='js/jquery.min.js') }}"></script>
+
+  <!-- Bootstrap 5 JS and Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.min.js"></script>
+
+  <!-- Other JS files -->
+  <script src="{{ url_for('static', filename='js/owl.carousel.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/all.min.js') }}"></script>
+  <script src="path/to/jquery.min.js"></script>
+
+  <!-- Your custom JS -->
+<!-- base.html -->
+<!-- base.html -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="{{ url_for('static', filename='js/myScript.js') }}"></script>
+
+
+
+
+</body>
+</html>

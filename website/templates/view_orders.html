@@ -1,0 +1,62 @@
+{% extends 'base.html'%}
+
+{% block title %} View Orders {% endblock %}
+
+{% block body %}
+<table class="table table-hover align-middle" 
+       style="background:#fffafc; border-radius:15px; overflow:hidden;">
+    <thead style="background:linear-gradient(90deg,#ffdde1,#a8edea); color:#444;">
+        <tr>
+            <th scope="col">Order ID</th>
+            <th scope="col">Payment ID</th>
+            <th scope="col">Username</th>
+            <th scope="col">Customer Email</th>
+            <th scope="col">Product Name</th>
+            <th scope="col">Price</th>
+            <th scope="col">Quantity</th>
+            <th scope="col">Picture</th>
+            <th scope="col">Status</th>
+            <th scope="col">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr style="background-color:#ffffff; transition:0.3s;">
+            <td>{{ order.id }}</td>
+            <td>{{ order.payment_id }}</td>
+            <td>{{ order.customer.username }}</td>
+            <td>{{ order.customer.email }}</td>
+            <td>{{ order.product.product_name }}</td>
+            <td style="color:#ff4da6; font-weight:600;">Ksh {{ order.price }}</td>
+            <td>{{ order.quantity }}</td>
+            <td>
+                <img src="{{ order.product.product_picture }}" 
+                     alt="Product Image" 
+                     style="height: 50px; width: 50px; border-radius: 10px; border:2px solid #ffb6c1;">
+            </td>
+            <td>
+                <span class="badge rounded-pill" 
+                      style="background:#a8edea; color:#444; padding:6px 12px;">
+                      {{ order.status }}
+                </span>
+            </td>
+            <td>
+                <a href="/update-order/{{ order.id }}" 
+                   class="btn btn-sm"
+                   style="background:linear-gradient(135deg,#a8edea,#ffdde1);
+                          border:none;
+                          border-radius:20px;
+                          color:#444;
+                          font-weight:600;
+                          padding:6px 14px;
+                          box-shadow:0 3px 8px rgba(255,182,193,0.3);
+                          transition:all 0.3s ease;">
+                    Update
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

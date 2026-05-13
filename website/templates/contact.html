@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %} Contact Us {% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-sm border-0 bg-danger-subtle">
+                <div class="card-body p-4">
+
+                    <h2 class="text-center mb-4 text-dark fw-bold ">
+                        Contact Us
+                    </h2>
+
+                    <!-- Flash messages -->
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                <div class="alert alert-{{ category }} alert-dismissible fade show rounded" role="alert">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+
+                    <!-- Contact Form -->
+                    <form method="POST" action="{{ url_for('auth.contact')}}">
+                        <div class="mb-3">
+                            <label for="name" class="form-label text-secondary">Name</label>
+                            <input type="text" class="form-control rounded-3 border-2" id="name" name="name" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label text-secondary">Email</label>
+                            <input type="email" class="form-control rounded-3 border-2" id="email" name="email" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="message" class="form-label text-secondary">Message</label>
+                            <textarea class="form-control rounded-3 border-2" id="message" name="message" rows="5" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-success text-white w-100 rounded-pill fw-bold">
+                            Send Message
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}

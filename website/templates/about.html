@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Page{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="row">
+        <!-- Hero Section -->
+        <div class="col-12 text-center mb-5">
+            <h1 class="display-4">About MintyPearl</h1>
+            <p class="lead">Explore our story, values, and the team behind MintyPearl.</p>
+        </div>
+    </div>
+
+    <!-- Company Story Section -->
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h2>Our Story</h2>
+            <p>
+                Founded in 2020, MintyPearl is an online shop dedicated to offering unique, high-quality products that brighten your everyday life. 
+                We started with a simple goal: to make shopping online a delightful and personal experience. 
+                Today, we proudly serve thousands of customers worldwide and continue to expand our collection with care and creativity.
+            </p>
+        </div>
+    </div>
+
+    <!-- Mission & Vision Section -->
+    <div class="row mt-5">
+        <div class="col-md-6">
+            <h3>Our Mission</h3>
+            <p>To provide unique, high-quality products that bring joy and inspiration to every customer.</p>
+        </div>
+        <div class="col-md-6">
+            <h3>Our Vision</h3>
+            <p>To become a go-to destination for online shoppers seeking curated, thoughtful, and distinctive products worldwide.</p>
+        </div>
+    </div>
+
+    <!-- Core Values Section -->
+    <div class="row mt-5">
+        <div class="col-lg-8 mx-auto">
+            <h2>Why Choose MintyPearl?</h2>
+            <ul>
+                <li>Curated Collection – Each product is carefully selected for quality and uniqueness.</li>
+                <li>Customer-Centric – Your satisfaction is our top priority.</li>
+                <li>Sustainable Practices – We strive to minimize our environmental impact.</li>
+                <li>Fast & Reliable Shipping – Receive your products quickly and securely.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Team Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <h2>Meet Our Team</h2>
+            <p>Our passionate team works behind the scenes to create the MintyPearl experience.</p>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card bg-danger-subtle">
+                        <img src="../static/images/May.jpg" class="card-img-top" alt="Team Member" style="max-width: 200px; margin: 10px;">
+                        <div class="card-body">
+                            <h5 class="card-title">May</h5>
+                            <p class="card-text">Founder & CEO</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-body bg-success-subtle">
+                            <h5 class="card-title">May</h5>
+                            <p class="card-text">Head of Operations</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Add more team members as needed -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact/Call to Action -->
+    <div class="row mt-5 text-center">
+        <div class="col-12">
+            <h3>Get in Touch</h3>
+            <p>Have questions or want to learn more? Email us at <a href="mailto:info@mintypearl.com">info@mintypearl.com</a> or explore our <a href="/">shop</a>.</p>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}

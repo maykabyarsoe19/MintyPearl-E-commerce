@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Page{% endblock %}
+
+{% block body %}
+
+<table class="table table-hover table-striped">
+    <thead class="bg-success bg-opacity-25"> <!-- pastel mint header -->
+        <tr>
+            <th scope="col">Customers</th>
+            <th scope="col">Shop Items</th>
+            <th scope="col">Add Shop Items</th>
+            <th scope="col">View Orders</th>
+        </tr>
+    </thead>
+    <tbody class="bg-danger bg-opacity-10"> <!-- pastel pink body -->
+        <tr>
+            <td><a href="/customers" class="text-dark">Customers</a></td>
+            <td><a href="/shop-items" class="text-dark">Shop Items</a></td>
+            <td><a href="/add-shop-items" class="text-dark">Add Shop Items</a></td>
+            <td><a href="/view-orders" class="text-dark">View Orders</a></td>
+        </tr>
+    </tbody>
+</table>
+
+{% endblock %}

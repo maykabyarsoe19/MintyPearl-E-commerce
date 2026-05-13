@@ -1,0 +1,146 @@
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-image: linear-gradient(rgba(255, 182, 193, 0.5), rgba(255, 192, 203, 0.7)),
+                      url('../images/8dd2a188802b68d73141b122b9498eb0.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 100vh;
+    font-family: 'Comic Sans MS', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Form container */
+.base .base-content .form {
+    width: 360px;
+    background: rgba(255, 240, 245, 0.95); /* soft pink bg */
+    border: 2px solid #ff99cc;
+    border-radius: 20px;
+    text-align: center;
+    padding: 25px;
+    box-shadow: 0px 6px 15px rgba(255, 105, 180, 0.4);
+    color: #333;
+}
+
+/* Title */
+.base .base-content .form h3 {
+    color: #ff4da6;
+    font-family: 'Poppins', cursive, sans-serif;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/* Divider */
+.base .base-content .form hr {
+    width: 85%;
+    margin: 12px auto 20px;
+    border: none;
+    height: 2px;
+    background: linear-gradient(to right, #ff99cc, #ff66b2);
+    border-radius: 2px;
+}
+
+/* Form groups (label + input in one row) */
+.base .base-content .form .form-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 12px 0;
+    padding: 6px 10px;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #ffb6c1;
+    transition: all 0.3s ease;
+}
+
+.base .base-content .form .form-group:hover {
+    box-shadow: 0 0 8px rgba(255, 182, 193, 0.7);
+}
+
+/* Labels */
+.base .base-content .form .form-group label {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ff4da6;
+    flex: 1;
+    text-align: left;
+}
+
+/* Input fields */
+.base .base-content .form .form-group input {
+    flex: 2;
+    border: none;
+    outline: none;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #555;
+    background: transparent;
+}
+.base .base-content .form .form-group input:focus {
+    border: 1px solid #ff66b2;
+    box-shadow: 0 0 6px #ff99cc;
+    background: #fff;
+}
+
+/* Buttons */
+.base .base-content .form .buttons input,
+.base .base-content .form .buttons a {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: 18px;
+    font-family: 'Poppins', sans-serif;
+    padding: 10px 24px;
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(135deg, #ff66b2, #ff99cc);
+    border: none;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* Button hover */
+.base .base-content .form .buttons input:hover,
+.base .base-content .form .buttons a:hover {
+    background: linear-gradient(135deg, #ff99cc, #ff66b2);
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(255, 105, 180, 0.5);
+}
+
+/* Small text (e.g., login/signup link) */
+.base .base-content .form p {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #555;
+}
+.base .base-content .form p a {
+    color: #ff4da6;
+    text-decoration: none;
+    font-weight: bold;
+}
+.base .base-content .form p a:hover {
+    text-decoration: underline;
+}
+
+/* .btn-pink {
+    background: linear-gradient(135deg, #ff66b2, #ff99cc);
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-size: 16px;
+    padding: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-pink:hover {
+    background: linear-gradient(135deg, #ff99cc, #ff66b2);
+    transform: scale(1.05);
+    box-shadow: 0px 4px 12px rgba(255, 105, 180, 0.4);
+} */
